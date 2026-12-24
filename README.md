@@ -2,72 +2,97 @@
 
 ## Project Overview
 
-This project demonstrates file integrity monitoring using Python and the SHA-256 cryptographic hashing algorithm.
+A Python-based File Integrity Monitor (FIM) that uses SHA-256 cryptographic hashing to detect changes in files.
 
-The program scans files inside a designated test folder, calculates their SHA-256 hashes, and displays the results.
+The application creates a baseline of existing files and compares future directory scans against that baseline to identify added, modified, and deleted files.
 
-It demonstrates how even a small modification to a file produces a different hash value.
+## Features
+
+- SHA-256 file hashing.
+- Recursive directory scanning.
+- Baseline creation and storage using JSON.
+- Added file detection.
+- Modified file detection.
+- Deleted file detection.
+- Automated testing using pytest.
 
 ## Technologies Used
 
 - Python 3
 - hashlib
 - pathlib
-- SHA-256
+- json
+- argparse
+- pytest
 
 ## Project Structure
 
 ```text
-file-integrity-monitor/
+file_integrity_monitor/
 ├── test_folder/
-│   ├── file1.txt
-│   ├── file2.txt
-│   ├── file3.txt
-│   ├── file4.txt
-│   ├── file5.txt
-│   └── file6.txt
 ├── hash_files.py
-└── README.md
+├── test_hash_files.py
+├── baseline.json
+├── README.md
+└── .gitignore
 ```
 
-## How It Works
+## Installation
 
-1. The program accesses the test_folder directory.
-2. It identifies the files inside the directory.
-3. It reads each file in binary mode.
-4. It calculates the SHA-256 hash using Python's hashlib library.
-5. It displays the filename and its corresponding hash.
-6. It handles missing or unreadable files without terminating unexpectedly.
+Create a virtual environment:
 
-## How to Run
+```bash
+python3 -m venv .venv
+```
 
-Make sure Python 3 is installed.
+Install pytest:
 
-Run the following command:
+```bash
+.venv/bin/pip install pytest
+```
+
+## Usage
+
+Display file hashes:
 
 ```bash
 python3 hash_files.py
 ```
 
-## Testing File Integrity
+Create a baseline:
 
-To test the program:
+```bash
+python3 hash_files.py baseline
+```
 
-1. Run the script and record the SHA-256 hash of a file.
-2. Modify one character in that file.
-3. Run the script again.
-4. Compare the previous and new hash values.
+Check for changes:
 
-The modified file should produce a different SHA-256 hash.
+```bash
+python3 hash_files.py check
+```
 
-Running the program again without modifying the files should produce identical hashes.
+## Change Detection
 
-## Legal and Ethical Considerations
+The application compares the current file snapshot with the saved baseline.
 
-Scanning or attacking systems that you do not own or have written permission to test is illegal.
+- Added: Files that exist in the current snapshot but not in the baseline.
+- Modified: Files whose SHA-256 hashes differ.
+- Deleted: Files that existed in the baseline but are no longer present.
 
-This tool is designed exclusively to monitor files inside my own test folder. It must only be used on systems and files that I own or have explicit permission to monitor.
+## Automated Testing
+
+Run the test suite:
+
+```bash
+.venv/bin/python -m pytest -v
+```
+
+The project includes six automated tests covering hashing, recursive scanning, added files, modified files, deleted files, and unchanged files.
+
+## Security and Ethical Considerations
+
+This tool is intended for monitoring files in directories that I own or have explicit permission to monitor.
 
 ## Conclusion
 
-This project demonstrates the use of cryptographic hashing for file integrity verification and introduces the foundation of File Integrity Monitoring (FIM).
+This project demonstrates the fundamentals of file integrity monitoring through cryptographic hashing, baseline management, directory scanning, change detection, and automated testing.
