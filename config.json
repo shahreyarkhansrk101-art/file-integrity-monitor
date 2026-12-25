@@ -1,0 +1,15 @@
+{
+    "monitoring": {
+        "folder": "test_folder",
+        "interval": 5
+    },
+    "ignore_patterns": [
+        "*.tmp",
+        "*.temp",
+        "*.log",
+        ".git",
+        ".venv",
+        "__pycache__",
+        ".pytest_cache"
+    ]
+}

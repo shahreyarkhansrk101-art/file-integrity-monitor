@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 .pytest_cache/
+
+filewatch.log
+hash_files.py.week2-backup
